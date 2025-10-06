@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h4 class="mb-3 text-primary text-center">User Details</h4>
+
+  <table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Experience</th>
+        <th>Consent</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of userList; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ data.userName }}</td>
+        <td>{{ data.userAge }}</td>
+        <td>{{ data.userGender }}</td>
+        <td>{{ data.experience }}</td>
+        <td>{{ data.userConsent ? 'Yes' : 'No' }}</td>
+        <td class="text-center">
+          <button
+            class="btn btn-sm btn-warning me-2"
+            (click)="onEdit(data)"
+            title="Edit"
+          >
+            <i class="bi bi-pencil"></i> Edit
+          </button>
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="onDelete(data)"
+            title="Delete"
+          >
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="userList.length === 0">
+        <td colspan="7" class="text-center text-muted">No records found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

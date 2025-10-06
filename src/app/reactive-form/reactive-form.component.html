@@ -1,0 +1,33 @@
+<div class="container">
+  <form [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+    <div class="name-input d-flex justify-content gap-3">
+      <label>Name</label>
+      <input type="text" formControlName="userName" class="ps-4" />
+    </div>
+
+    <div class="name-input d-flex justify-content gap-3 mt-3">
+      <label>Age</label>
+      <input type="number" formControlName="userAge" class="ps-4 ms-3" />
+    </div>
+    <div class="name-input d-flex justify-content gap-3 mt-3">
+      <label>gender</label>
+      <select formControlName="userGender">
+        <option value="" disabled selected>Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="others">others</option>
+      </select>
+    </div>
+    <div class="name-input d-flex justify-content gap-3 mt-3">
+      <label>Fresher</label>
+      <input type="radio" formControlName="experience" value="Fresher"   class="ps-4" />
+      <label>Experinced</label>
+      <input type="radio" formControlName="experience" value="Experienced" class="ps-4" />
+    </div>
+    <div class="name-input d-flex justify-content gap-3 mt-3">
+      <input type="checkbox" formControlName="userConsent" class="ps-4" />
+      <label>I Agree</label>
+    </div>
+    <button class="btn btn-primary" [disabled]="!reactiveForm.valid">Submit</button>
+  </form>
+</div>
